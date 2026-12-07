@@ -171,6 +171,19 @@ classdef PatternGeneratorApp < matlab.apps.AppBase
                 return;
             end
 
+            % Hide arenas marked "deprecated: true" (not offered for new patterns)
+            keep = true(length(yamlFiles), 1);
+            for i = 1:length(yamlFiles)
+                keep(i) = ~is_arena_deprecated(fullfile(configDir, yamlFiles(i).name));
+            end
+            yamlFiles = yamlFiles(keep);
+
+            if isempty(yamlFiles)
+                app.ArenaConfigs = {};
+                app.ArenaConfigDropDown.Items = {'No configs found'};
+                return;
+            end
+
             app.ArenaConfigs = cell(length(yamlFiles), 1);
             items = cell(length(yamlFiles), 1);
             defaultIdx = 1;

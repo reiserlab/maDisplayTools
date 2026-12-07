@@ -144,6 +144,18 @@ function results = validate_arena_config()
         try
             config = load_arena_config(filepath);
             names{end+1} = arena_files(i).name; %#ok<AGROW>
+            % Deprecated arenas must still load, and the picker helper must
+            % agree with the loader about which ones they are
+            [~, arena_name] = fileparts(arena_files(i).name);
+            expect_deprecated = ismember(arena_name, ...
+                {'G6_3x12of18', 'G6_3x16_full', 'G3_3x24', 'G3_4x12'});
+            if config.deprecated ~= expect_deprecated || ...
+                    is_arena_deprecated(filepath) ~= expect_deprecated
+                fprintf('  FAIL: %s: deprecated flag is %d (helper %d), expected %d\n', ...
+                    arena_files(i).name, config.deprecated, ...
+                    is_arena_deprecated(filepath), expect_deprecated);
+                all_loaded = false;
+            end
         catch ME
             fprintf('  FAIL: %s: %s\n', arena_files(i).name, ME.message);
             all_loaded = false;
