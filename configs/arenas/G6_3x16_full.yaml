@@ -4,6 +4,7 @@
 format_version: "1.0"
 name: "G6_3x16_full"
 description: "G6 arena, 3 rows × 16 columns"
+deprecated: true  # hidden from arena pickers; files still load and the arena ID stays reserved
 
 arena:
   generation: "G6"

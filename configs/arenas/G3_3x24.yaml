@@ -4,6 +4,7 @@
 format_version: "1.0"
 name: "G3_3x24"
 description: "Full G3 arena, 3 rows x 24 columns, 360 degree coverage"
+deprecated: true  # hidden from arena pickers; files still load and the arena ID stays reserved
 
 arena:
   generation: "G3"

@@ -73,6 +73,21 @@ No registration needed! Use these IDs for:
 - Experimental configurations
 - Temporary arenas
 
+## Deprecating an Arena
+
+An arena that will not be built again is marked, not deleted. Add a top-level
+`deprecated: true` to its file in `configs/arenas/`. If its registry entry here is a copy
+and not a symlink, add it there too.
+
+- The file still loads, and its arena ID stays reserved and is never reused, so existing
+  patterns keep working.
+- Arena pickers for new work (the Pattern Generator dropdown) do not list it.
+  `load_arena_config` returns `config.deprecated`, and `is_arena_deprecated(filepath)`
+  checks a file without a full parse.
+
+Deprecated as of 2026-12: `G6_3x12of18` (ID 3; the arena_12-18 boards are replaced by the
+10-of-14 ring), `G6_3x16_full` (ID 4; no 16-column controller exists), `G3_3x24`, `G3_4x12`.
+
 ## File Structure
 
 ```
@@ -91,7 +106,8 @@ arena_registry/
         ├── 002_G6_2x8of10.yaml
         ├── 003_G6_3x12of18.yaml
         ├── 007_G6_1x12of18.yaml
-        └── 008_G6_3x10of14.yaml
+        ├── 008_G6_3x10of14.yaml
+        └── 009_G6_2x10of14.yaml
 ```
 
 ## File Naming Convention

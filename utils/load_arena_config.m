@@ -95,6 +95,8 @@ config = struct();
 config.format_version = raw.format_version;
 config.name = getFieldOrDefault(raw, 'name', '');
 config.description = getFieldOrDefault(raw, 'description', '');
+% Deprecated arenas still load (old patterns reference them) but are hidden from pickers
+config.deprecated = isequal(getFieldOrDefault(raw, 'deprecated', false), true);
 
 % Arena fields
 config.arena = struct();
